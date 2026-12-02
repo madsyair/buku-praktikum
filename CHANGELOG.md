@@ -1,5 +1,9 @@
 # Changelog
 
+## Belum dirilis
+
+- Deskripsi pemicu dipersempit ke modul, petunjuk, dan buku praktikum berbasis kode; buku ajar teori dan seri diarahkan ke buku-ajar, buku referensi ke buku-referensi, slide ke slide-ilmiah. Kata pemicu 'buat buku', 'buku ajar', dan 'diktat' dilepas agar tidak tumpang tindih dengan buku-ajar.
+
 ## 0.4.0 (2026-11-13)
 
 Model per peran (keputusan penulis 2026-11-13), mengikuti skema skill buku-ajar dan hasil uji banding.
