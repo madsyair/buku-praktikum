@@ -2,6 +2,7 @@
 
 ## Belum dirilis
 
+- Istilah mengikuti konteks kalimat: prinsip 8 dan langkah 0 di `references/istilah.md`; A9 dan A12 memeriksa padanan per kalimat; glosarium mencatat kata bermakna ganda satu baris per makna.
 - Deskripsi pemicu dipersempit ke modul, petunjuk, dan buku praktikum berbasis kode; buku ajar teori dan seri diarahkan ke buku-ajar, buku referensi ke buku-referensi, slide ke slide-ilmiah. Kata pemicu 'buat buku', 'buku ajar', dan 'diktat' dilepas agar tidak tumpang tindih dengan buku-ajar.
 
 ## 0.4.0 (2026-11-13)

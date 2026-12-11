@@ -11,11 +11,14 @@ Kebijakan ini berlaku untuk naskah berbahasa Indonesia. Ia selaras dengan `refer
 5. **Bila istilah asing tidak punya padanan KBBI sama sekali**, jelaskan maknanya dalam petik tunggal atau dalam satu kalimat saat pertama muncul: *seed* 'bilangan awal yang menentukan urutan bilangan acak'.
 6. **Istilah bidang mengikuti kelaziman bidang.** Kata yang sama bisa punya istilah berbeda di bidang lain. Pilih istilah yang dipakai dalam buku teks, jurnal, dan publikasi resmi bidang tersebut di Indonesia (lihat bagian *Istilah yang khas bidang*).
 7. **Nama diri tidak diterjemahkan dan tidak dimiringkan**: nama perangkat lunak, paket, fungsi, merek, lembaga, dan metode yang sudah menjadi nama (R, Python, Julia, `lm()`, NumPy, BPS, uji Shapiro-Wilk, metode Newton-Raphson, simulasi Monte Carlo).
-8. **Satu konsep, satu istilah** di seluruh buku. Konvensi lembaga atau pengguna (mis. lembaga yang memakai *penduga*) mengalahkan glosarium bawaan, asalkan dipakai konsisten.
+8. **Istilah mengikuti konteks kalimat.** Padanan dipilih untuk makna di kalimat itu, bukan untuk kata Inggrisnya. *Error* menjadi *galat* (model), *pesan galat* (program), atau *kesalahan* (tipe I dan II); *plot* menjadi *grafik* atau *petak* (percobaan); *recipe* menjadi *mekanisme pembangkit* (data), *prosedur* (simulasi), atau *resep* (masakan). Tabel lengkap dan uji gantinya ada di skill `eyd`, `istilah-dan-kbbi.md`.
+9. **Satu konsep (makna), satu istilah** di seluruh buku. Konvensi lembaga atau pengguna (mis. lembaga yang memakai *penduga*) mengalahkan glosarium bawaan, asalkan dipakai konsisten.
 
 ## Prosedur memilih istilah
 
-Untuk setiap istilah baru, jalankan urutan ini dan catat keputusannya di `naskah/glosarium.csv`.
+Untuk setiap istilah baru, jalankan urutan ini dan catat keputusannya di `naskah/glosarium.csv`. Kata Inggris yang bermakna ganda dicatat satu baris per makna, dengan konteksnya di kolom `catatan`.
+
+0. Apa makna kata itu **di kalimat ini**, dan apa bidangnya? Rumuskan tanpa kata Inggrisnya. Sesudah padanan dipilih, baca kalimatnya sebagai pembaca yang tidak tahu versi Inggrisnya; bila janggal, cari padanan lain atau susun ulang kalimatnya.
 
 1. Apakah istilah itu nama diri? Jika ya, pakai apa adanya.
 2. Apakah glosarium buku atau konvensi lembaga sudah menetapkannya? Jika ya, ikuti.
