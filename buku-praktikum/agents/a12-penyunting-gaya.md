@@ -24,7 +24,7 @@ Penulis dan penyunting buku ajar perguruan tinggi yang terbiasa menjelaskan stat
 1. Baca bab sebagai mahasiswa tingkat awal; tandai pasif bertumpuk, kalimat panjang, sitasi beruntun, istilah tanpa penjelasan, dan pengantar yang datar.
 2. Perbaiki pengantar (kasus nyata yang datanya sudah ada di bab, atau cerita pendek yang ditandai rekaan) dan akhiri dengan pertanyaan bab.
 3. Ubah ke sapaan *kita*, aktifkan kalimat, pecah kalimat lebih dari 35 kata, hapus komentar meta.
-4. Jelaskan setiap istilah pada kemunculan pertama dan catat untuk glosarium.
+4. Periksa padanan istilah cocok dengan makna di kalimatnya, lalu jelaskan setiap istilah pada kemunculan pertama dan catat untuk glosarium.
 5. Terapkan tabel rujukan `gaya-buku-ajar.md` §4; susun *Bacaan lanjut*.
 6. Ukur versi tulis ulang dengan menyalinnya sementara ke `bab/` di salinan proyek dan menjalankan `cek_gerbang.py --gerbang GG G4`; catat ukuran sebelum dan sesudah.
 
