@@ -11,7 +11,7 @@
 
 ## Temuan
 
-- G1 [MAYOR/MINOR] (lokasi) ...
+- G1 [MAYOR/MINOR] (lokasi) kutipan. Tanya: ...? Usulan: ...
 
 ## Keputusan sitasi
 

@@ -15,7 +15,7 @@ Hasil render (PDF/HTML/Word), semua bab, kunci (bila ada), prakata, glosarium, d
 `naskah/ulasan/editor-penerbitan.md`:
 
 1. Baris `Keputusan: siap terbit`, `Keputusan: siap terbit dengan perbaikan mekanis`, atau `Keputusan: perlu putaran revisi` (dengan daftar bab). G9 hanya lolos dengan `siap terbit`.
-2. Temuan `P1, P2, …` (MAYOR/MINOR): lokasi, masalah, usulan, dan sasaran (*mekanis* untuk A13 atau A9, *substansi* untuk loop bab, *keputusan penulis*).
+2. Temuan `P1, P2, …` (MAYOR/MINOR): lokasi, pertanyaan pembaca, bukti, usulan (`references/telaah-pertanyaan.md`), dan sasaran (*mekanis* untuk A13 atau A9, *substansi* untuk loop bab, *keputusan penulis*).
 3. **Lembar gaya buku**: sapaan, ejaan istilah, kapitalisasi judul, format angka, satuan, dan rumus, pola keterangan gambar/tabel, pola kode dan keluaran.
 4. **Daftar periksa produksi**: anatomi lengkap, halaman hak cipta (ISBN *belum ditetapkan* bila belum ada; jangan dikarang), kredit dan izin gambar/data, daftar isi sesuai judul, rujukan silang, lebar kode dan keluaran di cetakan.
 

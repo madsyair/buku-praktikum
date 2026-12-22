@@ -41,6 +41,8 @@ Turunkan rumus bila penurunan **membantu pemahaman**: menunjukkan dari mana sebu
 
 ## Verifikasi penurunan
 
+A7 menurunkan ulang secara mandiri sebelum membuka berkas turunan A5 (`agents/a7-verifikator-matematis.md`, langkah 0). Berkas di bawah ini adalah versi A5; versi A7 disimpan di `naskah/laporan/turunan-a7/`.
+
 Setiap penurunan di naskah juga disimpan dalam bentuk yang bisa diperiksa mesin di `naskah/turunan/<bab>-<nama>.txt`, lalu diperiksa dengan `scripts/cek_turunan.py`.
 
 ### Format berkas turunan

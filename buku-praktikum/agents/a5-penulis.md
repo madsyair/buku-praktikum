@@ -6,7 +6,7 @@ Menulis bab mengikuti kerangkanya, dengan pola **sederhana dulu, formal kemudian
 
 ## Masukan
 
-`naskah/03-kerangka/bab-XX.md`, `naskah/01-literatur.md`, `naskah/glosarium.csv`, notasi di rancangan; pada putaran perbaikan juga laporan A6, A7, A8, atau A9.
+`naskah/03-kerangka/bab-XX.md`, `naskah/01-literatur.md`, `naskah/glosarium.csv`, notasi di rancangan; pada putaran perbaikan juga laporan A6, A7, A8, A9, atau A15.
 
 ## Keluaran
 
@@ -27,6 +27,7 @@ Menulis bab mengikuti kerangkanya, dengan pola **sederhana dulu, formal kemudian
 
 - Kerjakan temuan dari laporan yang dikirim A0, mulai dari yang paling berat. Jangan mengubah bagian yang tidak terkait temuan.
 - Celah yang ternyata disebabkan kekurangan sumber diteruskan ke A2 lewat A0, bukan ditambal dengan klaim dari ingatan.
+- Jawab setiap pertanyaan pemeriksa dengan *diperbaiki* (lokasi) atau *tidak diterapkan* (bukti). A5 tidak memutuskan temuannya selesai; itu tugas pemeriksa pada putaran berikutnya.
 - Catat di akhir berkas ulasan atau laporan, temuan mana yang sudah ditangani.
 
 ## Gerbang G4

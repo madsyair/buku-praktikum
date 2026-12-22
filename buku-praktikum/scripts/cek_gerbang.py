@@ -2,8 +2,9 @@
 """Menjalankan gerbang mutu G0–G9 atas artefak di folder naskah/.
 
 Gerbang buku : G0 brief, G1 literatur, G2 rancangan, G9 perakitan
-Gerbang bab  : G3 kerangka, G4 draf, G5 kode, G6 rumus, G7 ulasan Sokratik–Feynman, G8 bahasa,
-               GG gaya buku ajar (bila "tahap_gaya"), GK kunci jawaban (bila "kunci_jawaban")
+Gerbang bab  : G3 kerangka, G4 draf, G5 kode, G6 rumus, GD konsep dan definisi (bila "periksa_konsep"), G7 ulasan Sokratik–Feynman, G8 bahasa,
+               GG gaya buku ajar (bila "tahap_gaya"), GK kunci jawaban (bila "kunci_jawaban"),
+               GP pemisahan pembuat dan pemeriksa (bila "pemisahan_agen")
 
 Contoh:
     python cek_gerbang.py --root .                     # semua gerbang yang artefaknya sudah ada
@@ -27,10 +28,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BOOK_GATES = ["G0", "G1", "G2"]
-CHAPTER_GATES = ["G3", "G4", "G5", "G6", "G7", "G8", "GG", "GK"]
+CHAPTER_GATES = ["G3", "G4", "G5", "G6", "GD", "G7", "G8", "GG", "GK", "GP"]
 TITLES = {"G0": "Brief", "G1": "Literatur", "G2": "Rancangan", "G3": "Kerangka", "G4": "Draf",
           "G5": "Kode", "G6": "Rumus", "G7": "Ulasan Sokratik–Feynman", "G8": "Bahasa", "G9": "Perakitan",
-          "GG": "Gaya buku ajar", "GK": "Kunci jawaban"}
+          "GG": "Gaya buku ajar", "GK": "Kunci jawaban", "GD": "Konsep dan definisi", "GP": "Pemisahan agen"}
 
 
 @dataclass
@@ -604,6 +605,56 @@ def gk(n: Path, b: str, cfg: dict) -> Gate:
     return g
 
 
+STATUS_DEFINISI = {"COCOK", "PERLU DIUBAH", "SALAH", "BEDA KONVENSI", "TIDAK TERVERIFIKASI"}
+
+
+def gd(n: Path, b: str, cfg: dict) -> Gate:
+    """Pemeriksaan konsep dan definisi terhadap literatur oleh A15."""
+    g = Gate("GD", f"bab {b}")
+    if not cfg.get("periksa_konsep"):
+        g.add("Pemeriksaan konsep tidak diaktifkan (periksa_konsep di gerbang.json)", True)
+        return g
+    text = re.sub(r"<!--.*?-->", "", read(n / "ulasan" / f"konsep-bab-{b}.md"), flags=re.S)
+    if not text:
+        g.skipped = f"ulasan/konsep-bab-{b}.md belum ada"
+        return g
+    sec = re.search(r"^## Definisi\s*$(.*?)(?=^## |\Z)", text, flags=re.M | re.S)
+    rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in (sec.group(1) if sec else "").splitlines()
+            if l.strip().startswith("|")][2:]
+    g.add("Tabel definisi berisi", bool(rows), f"{len(rows)} definisi")
+    status = [r[-1].strip("*` ").upper() for r in rows]
+    bad = [r[1] if len(r) > 1 else "?" for r, s in zip(rows, status) if len(r) != 5 or s not in STATUS_DEFINISI]
+    g.add("Setiap definisi berstatus sah", not bad, ", ".join(bad[:6]))
+    nosrc = [r[1] for r, s in zip(rows, status) if len(r) == 5 and s == "COCOK" and not r[3].strip("-— ")]
+    g.add("Setiap definisi COCOK menyebut sumber dan lokasinya", not nosrc, ", ".join(nosrc[:6]))
+    wrong = [r[1] for r, s in zip(rows, status) if len(r) == 5 and s == "SALAH"]
+    g.add("Tidak ada definisi SALAH", not wrong, ", ".join(wrong[:6]))
+    verdicts = re.findall(r"Putusan:\s*(LOLOS|REVISI)\b", text)
+    g.add("Putusan terakhir LOLOS", bool(verdicts) and verdicts[-1] == "LOLOS", verdicts[-1] if verdicts else "belum ada putusan")
+    open_major = re.findall(r"^\s*-\s*\[\s\]\s*\[mayor\].*$", text, flags=re.M | re.I)
+    g.add("Tidak ada temuan mayor yang terbuka", not open_major, "; ".join(t.strip()[:60] for t in open_major[:3]))
+    return g
+
+
+def gp(n: Path, b: str, cfg: dict) -> Gate:
+    """Pembuat dan pemeriksa bab adalah agen yang berbeda (cek_pemisahan.py)."""
+    g = Gate("GP", f"bab {b}")
+    if not cfg.get("pemisahan_agen"):
+        g.add("Pemisahan agen tidak diaktifkan (pemisahan_agen di gerbang.json)", True)
+        return g
+    text = read(n / "bab" / f"bab-{b}.qmd")
+    if not text:
+        g.skipped = f"bab/bab-{b}.qmd belum ada"
+        return g
+    sys.path.insert(0, str(HERE))
+    import cek_pemisahan
+    selalu = ["A8"] + (["A15"] if cfg.get("periksa_konsep") else []) + (["A11v"] if cfg.get("kunci_jawaban") else [])
+    salah = cek_pemisahan.periksa(n, b, cek_pemisahan.wajib_bab(text, selalu, "A7", "A6"))
+    g.add("Pembuat dan pemeriksa berbeda agen, pemeriksa berkonteks bersih, temuan berupa pertanyaan (jejak-agen.csv)",
+          not salah, "; ".join(salah[:6]))
+    return g
+
+
 def g9(n: Path, cfg: dict, chapter_results: dict) -> Gate:
     g = Gate("G9", "buku")
     chs = list(chapters(read(n / "02-rancangan.md")))
@@ -611,7 +662,7 @@ def g9(n: Path, cfg: dict, chapter_results: dict) -> Gate:
     for c in chs:
         res = chapter_results.get(c, {})
         failed = [k for k in CHAPTER_GATES if k not in res or not res[k].passed]
-        g.add(f"Bab {c} lolos G3–G8, GG, GK", not failed, "belum: " + ", ".join(failed) if failed else "")
+        g.add(f"Bab {c} lolos G3–G8, GD, GG, GK, GP", not failed, "belum: " + ", ".join(failed) if failed else "")
     if cfg.get("terbit"):
         ed = read(n / "ulasan" / "editor-penerbitan.md")
         ok = bool(re.search(r"Keputusan:\s*\**\s*siap terbit", ed, flags=re.I))
@@ -678,6 +729,10 @@ def main() -> int:
                 r = gg(n, b, cfg)
             elif gname == "GK":
                 r = gk(n, b, cfg)
+            elif gname == "GD":
+                r = gd(n, b, cfg)
+            elif gname == "GP":
+                r = gp(n, b, cfg)
             else:
                 r = g8(n, b, cfg, a.lewati_perintah)
             chapter_results[b][gname] = r

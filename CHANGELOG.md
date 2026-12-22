@@ -2,6 +2,13 @@
 
 ## Belum dirilis
 
+- **A15 pemeriksa konsep dan definisi** (konteks bersih) dan gerbang **GD**: definisi yang tercetak di bab dicocokkan dengan paling sedikit dua sumber yang dibuka, dan dengan besaran yang benar-benar dihitung kode.
+- **A7 menurunkan ulang secara mandiri** sebelum membuka berkas turunan A5, dan kini wajib berkonteks bersih.
+- **A6 tidak lagi menyunting bab**; kode pengganti ditulis di temuan dan diterapkan A5. A6 juga mengikuti langkah praktikum dari sesi kosong.
+- **`references/telaah-pertanyaan.md`** (dari skill buku-ajar): satu metode bertanya dan satu format temuan (Tanya, Bukti, Usulan) untuk semua pemeriksa; `cek_agen.py` memeriksa rujukannya.
+- **`cek_pemisahan.py`** dan gerbang **GP**: ID agen dicatat di `naskah/jejak-agen.csv`; bab gagal bila pembuat dan pemeriksanya agen yang sama, pemeriksa tidak terisolasi, pemeriksa wajib belum dijalankan, atau temuan tanpa pertanyaan.
+- GD dan GP aktif di proyek baru. Proyek lama mengaktifkannya dengan `"periksa_konsep": true` dan `"pemisahan_agen": true` di `gerbang.json`.
+
 - Istilah mengikuti konteks kalimat: prinsip 8 dan langkah 0 di `references/istilah.md`; A9 dan A12 memeriksa padanan per kalimat; glosarium mencatat kata bermakna ganda satu baris per makna.
 - Deskripsi pemicu dipersempit ke modul, petunjuk, dan buku praktikum berbasis kode; buku ajar teori dan seri diarahkan ke buku-ajar, buku referensi ke buku-referensi, slide ke slide-ilmiah. Kata pemicu 'buat buku', 'buku ajar', dan 'diktat' dilepas agar tidak tumpang tindih dengan buku-ajar.
 

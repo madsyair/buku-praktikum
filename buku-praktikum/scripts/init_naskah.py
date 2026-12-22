@@ -97,6 +97,8 @@ def main() -> int:
                 "tahap_gaya": False,
                 "kunci_jawaban": False,
                 "terbit": False,
+                "periksa_konsep": True,
+                "pemisahan_agen": True,
             }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             log.append(f"{cfg}  ditulis (eyd_periksa: {eyd or 'tidak ditemukan; isi jalurnya bila ada'})")
     else:
@@ -107,6 +109,8 @@ def main() -> int:
         put(ASSETS / "templat-ulasan.md", n / "ulasan" / f"bab-{b}.md", a.force, log, {"<nomor>": str(a.bab_baru)})
         cfg_path = n / "harness" / "gerbang.json"
         cfg = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {}
+        if cfg.get("periksa_konsep"):
+            put(ASSETS / "templat-ulasan-konsep.md", n / "ulasan" / f"konsep-bab-{b}.md", a.force, log, {"<nomor>": str(a.bab_baru)})
         if cfg.get("tahap_gaya"):
             put(ASSETS / "templat-ulasan-gaya.md", n / "ulasan" / f"gaya-bab-{b}.md", a.force, log, {"<nomor>": str(a.bab_baru)})
         if cfg.get("kunci_jawaban"):
