@@ -40,7 +40,7 @@ Subagen baru berkonteks bersih, hanya membaca bab dan kunci:
 - mencocokkan setiap kunci dengan tugas (nomor, semua bagian dijawab);
 - **menghitung ulang mandiri** dengan kode sendiri di folder sementara, dengan cara lain bila mungkin;
 - menjumlahkan rubrik (harus 10) dan memeriksa `> **Jawaban akhir:**`;
-- melaporkan MAYOR/MINOR di `naskah/ulasan/kunci-bab-XX.md`; temuan yang menyangkut soal diteruskan ke `temuan-soal.md`.
+- melaporkan temuan sebagai pertanyaan (`telaah-pertanyaan.md`) di `naskah/ulasan/kunci-bab-XX.md`; temuan yang menyangkut soal diteruskan ke `temuan-soal.md`.
 
 ## Gerbang GK
 

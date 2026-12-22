@@ -17,7 +17,7 @@ Penulis dan penyunting buku ajar perguruan tinggi yang terbiasa menjelaskan stat
 ## Keluaran
 
 1. `naskah/gaya/bab-XX.qmd`: versi tulis ulang yang lengkap. Chunk kode, label, rujukan silang, angka inline, dan rumus tidak diubah.
-2. `naskah/ulasan/gaya-bab-XX.md` (templat `assets/templat-ulasan-gaya.md`): telaah per aspek dengan temuan `G1, G2, …` (MAYOR/MINOR, lokasi); tabel keputusan sitasi (pertahankan / pindah ke *Bacaan lanjut* / hapus ganda, beserta ID klaim); daftar istilah yang dijelaskan beserta usulan entri glosarium; ukuran GG sebelum dan sesudah.
+2. `naskah/ulasan/gaya-bab-XX.md` (templat `assets/templat-ulasan-gaya.md`): telaah per aspek dengan temuan `G1, G2, …` (MAYOR/MINOR, lokasi, pertanyaan pembaca, usulan; `references/telaah-pertanyaan.md`); tabel keputusan sitasi (pertahankan / pindah ke *Bacaan lanjut* / hapus ganda, beserta ID klaim); daftar istilah yang dijelaskan beserta usulan entri glosarium; ukuran GG sebelum dan sesudah.
 
 ## Langkah
 

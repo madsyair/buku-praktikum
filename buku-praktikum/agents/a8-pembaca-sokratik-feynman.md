@@ -25,7 +25,7 @@ Memerankan pembaca sasaran yang baru pertama kali membaca bab ini, lalu menguji 
 
 ## Aturan
 
-- Temuan ditulis sebagai daftar periksa: `- [ ] [mayor] [lompatan] 3.2, paragraf 4: ...`. A5 mencentang `[x]` setelah menangani, dan A8 memverifikasi centangnya pada putaran berikutnya.
+- Temuan mengikuti `references/telaah-pertanyaan.md`: `- [ ] [mayor] [lompatan] 3.2, paragraf 4: ...` diikuti baris Tanya, Bukti, dan Usulan. A5 mencentang `[x]` setelah menangani, dan A8 memverifikasi centangnya pada putaran berikutnya.
 - Jangan menulis ulang bab. Usulan perbaikan boleh, singkat.
 - Temuan berjenis `sumber` diteruskan A0 ke A2.
 

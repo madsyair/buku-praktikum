@@ -6,6 +6,7 @@ Yang diperiksa:
     description satu kalimat; model salah satu dari opus, sonnet, haiku, fable; tools tidak kosong
     bila ada;
   - isi merujuk ke agents/aN-*.md yang ada di skill, dan nama berkas memakai peran yang sama;
+  - di skill, setiap peran pemeriksa merujuk ke references/telaah-pertanyaan.md;
   - setiap peran di agents/ (kecuali a0-orkestrator, yang adalah sesi utama) punya tepat satu pasangan.
 
 Contoh:
@@ -25,6 +26,8 @@ SKILL = Path(__file__).resolve().parent.parent
 MODEL = {"opus", "sonnet", "haiku", "fable"}
 KUNCI = {"name", "description", "model", "tools"}
 AWALAN = "buku-praktikum-"
+TELAAH = "references/telaah-pertanyaan.md"
+PEMERIKSA = ("a2v", "a6", "a7", "a8", "a11v", "a12", "a14", "a15")
 
 
 def frontmatter(teks: str) -> dict[str, str] | None:
@@ -82,11 +85,21 @@ def periksa(folder: Path, skill: Path = SKILL) -> tuple[list[str], int]:
     return salah, len(berkas)
 
 
+def periksa_telaah(skill: Path = SKILL) -> list[str]:
+    salah = [] if (skill / TELAAH).exists() else [f"{TELAAH} tidak ada"]
+    for kode in PEMERIKSA:
+        berkas = list((skill / "agents").glob(f"{kode}-*.md"))
+        if not berkas or any(TELAAH not in b.read_text(encoding="utf-8") for b in berkas):
+            salah.append(f"agents/{kode}-*.md: tidak merujuk ke {TELAAH}")
+    return salah
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--folder", type=Path, default=SKILL / "claude-agents")
     a = ap.parse_args()
     salah, n = periksa(a.folder)
+    salah += periksa_telaah()
     for s in salah:
         print("SALAH:", s)
     if salah:

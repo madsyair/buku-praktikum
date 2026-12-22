@@ -1,6 +1,6 @@
 # Ulasan Sokratik–Feynman Bab <nomor>
 
-Pembaca yang diperankan: <dari brief>. Putaran: 1.
+Pembaca yang diperankan: <dari brief>. Putaran: 1. Agen: <ID subagen>.
 
 ## Uji Feynman per subbab
 
@@ -20,9 +20,7 @@ Pembaca yang diperankan: <dari brief>. Putaran: 1.
 
 ## Temuan
 
-Format: `- [ ] [mayor|minor] [istilah|lompatan|kode|interpretasi|asumsi|sumber|alur|fitur] letak: uraian. Usulan: ...`
-
-- [ ] 
+<!-- Format: references/telaah-pertanyaan.md. Setiap temuan memuat Tanya, Bukti, dan Usulan. -->
 
 ## Putusan
 

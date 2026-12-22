@@ -415,7 +415,7 @@ def test_tabel_model_a0_sama_dengan_claude_agents():
     """Tabel "Pilih model per peran" di A0 dan frontmatter claude-agents tidak boleh menyimpang."""
     teks = (SKILL_DIR / "agents" / "a0-orkestrator.md").read_text(encoding="utf-8")
     tabel = dict(re.findall(r"^\| (A\d+v?) [^|]*\| \*\*(\w+)\*\*", teks, re.M))
-    assert len(tabel) == 16
+    assert len(tabel) == 17
     for b in AGEN_DIR.glob("buku-praktikum-*.md"):
         kode = "A" + b.stem.removeprefix("buku-praktikum-a").split("-")[0]
         assert tabel[kode] == cek_agen.frontmatter(b.read_text(encoding="utf-8"))["model"], b.name
@@ -461,3 +461,91 @@ def test_init_pasang_agen_menyalin(tmp_path):
     (tujuan / sumber[0]).write_text("lokal", encoding="utf-8")
     run("init_naskah.py", "--root", tmp_path, "--pasang-agen")
     assert (tujuan / sumber[0]).read_text(encoding="utf-8") == "lokal"
+
+
+# ------------------------------------------------------------------ GD, GP, telaah dengan pertanyaan
+TEMUAN_BAIK = ("- [x] [mayor] [definisi] 1.1 (baris 9): \"rata-rata\".\n  Tanya: rata-rata sampel atau populasi?\n"
+               "  Bukti: casella2002.\n  Usulan: tulis rata-rata sampel.\n")
+KONSEP_BAIK = ("# Konsep\n\n## Definisi\n\n| Baris | Konsep | Definisi | Sumber dan lokasi | Status |\n|---|---|---|---|---|\n"
+               "| 9 | rata-rata sampel | jumlah dibagi n | Casella 2002, Def. 5.2.2 | COCOK |\n\n"
+               "## Temuan\n\n" + TEMUAN_BAIK + "\n## Putusan\n\nPutusan: LOLOS\n")
+
+
+def _catat(n: Path, peran: str, tugas: str, agen: str, berkas: str = "", isolasi: str = "bersih"):
+    x = ["--isolasi", isolasi, "--berkas", berkas] if tugas == "periksa" else []
+    return run("cek_pemisahan.py", "--folder", n, "--catat", "--bab", 1, "--peran", peran, "--tugas", tugas,
+               "--agen", agen, *x)
+
+
+def _proyek_terpisah(tmp_path) -> Path:
+    proj = _proyek(tmp_path)
+    n = proj / "naskah"
+    _set_cfg(proj, periksa_konsep=True, pemisahan_agen=True)
+    (n / "ulasan" / "konsep-bab-01.md").write_text(KONSEP_BAIK, encoding="utf-8")
+    (n / "ulasan" / "bab-01.md").write_text("## Temuan\n\n" + TEMUAN_BAIK + "\nPutusan: LOLOS\n", encoding="utf-8")
+    (n / "ulasan" / "kode-bab-01.md").write_text("Putusan: LOLOS\n", encoding="utf-8")
+    assert _catat(n, "A5", "tulis", "ag-1").returncode == 0
+    for peran, agen, berkas in (("A6", "ag-2", "ulasan/kode-bab-01.md"), ("A7", "ag-3", "laporan/rumus-bab-01.md"),
+                                ("A8", "ag-4", "ulasan/bab-01.md"), ("A15", "ag-5", "ulasan/konsep-bab-01.md")):
+        assert _catat(n, peran, "periksa", agen, berkas).returncode == 0
+    return proj
+
+
+def test_gd_gp_lolos(tmp_path):
+    p = run("cek_gerbang.py", "--root", _proyek_terpisah(tmp_path), "--gerbang", "GD", "GP")
+    assert p.returncode == 0, p.stdout
+
+
+def test_gd_menolak_definisi_salah_dan_tanpa_sumber(tmp_path):
+    proj = _proyek_terpisah(tmp_path)
+    f = proj / "naskah" / "ulasan" / "konsep-bab-01.md"
+    f.write_text(KONSEP_BAIK.replace("Casella 2002, Def. 5.2.2 | COCOK |", " | COCOK |\n| 12 | nilai-p | peluang H0 benar | ASA 2016 | SALAH |"),
+                 encoding="utf-8")
+    p = run("cek_gerbang.py", "--root", proj, "--gerbang", "GD")
+    assert p.returncode == 1 and "Tidak ada definisi SALAH: nilai-p" in p.stdout
+    assert "sumber dan lokasinya: rata-rata sampel" in p.stdout
+
+
+def test_catat_menolak_pembuat_sebagai_pemeriksa(tmp_path):
+    n = _proyek_terpisah(tmp_path) / "naskah"
+    sebelum = (n / "jejak-agen.csv").read_text(encoding="utf-8")
+    p = _catat(n, "A7", "periksa", "ag-1", "laporan/rumus-bab-01.md")
+    assert p.returncode == 1 and "J2" in p.stdout
+    p = _catat(n, "A5", "perbaiki", "ag-5")     # pemeriksa konsep tidak boleh memperbaiki
+    assert p.returncode == 1 and "J2" in p.stdout
+    p = _catat(n, "A7", "periksa", "ag-9", "laporan/rumus-bab-01.md", isolasi="fork")
+    assert p.returncode == 1 and "J3" in p.stdout
+    assert (n / "jejak-agen.csv").read_text(encoding="utf-8") == sebelum
+
+
+def test_gp_menangkap_pelanggaran(tmp_path):
+    proj = _proyek_terpisah(tmp_path)
+    j = proj / "naskah" / "jejak-agen.csv"
+    baris = [l for l in j.read_text(encoding="utf-8").splitlines() if ",A7," not in l]
+    j.write_text("\n".join(baris) + "\nx,01,A9,perbaiki,ag-4,,\n", encoding="utf-8")
+    f = proj / "naskah" / "ulasan" / "konsep-bab-01.md"
+    f.write_text(KONSEP_BAIK.replace("populasi?", "populasi."), encoding="utf-8")
+    p = run("cek_gerbang.py", "--root", proj, "--gerbang", "GP")
+    assert p.returncode == 1
+    for kode in ("J2 agen ag-4", "J4 pemeriksa wajib belum dijalankan: A7", "J6"):
+        assert kode in p.stdout, (kode, p.stdout)
+
+
+def test_gp_gagal_tanpa_jejak_dan_tanpa_isolasi(tmp_path):
+    proj = _proyek_terpisah(tmp_path)
+    n = proj / "naskah"
+    _catat(n, "A8", "periksa", "ag-7", "ulasan/bab-01.md", isolasi="tanpa-isolasi")
+    p = run("cek_gerbang.py", "--root", proj, "--gerbang", "GP")
+    assert p.returncode == 1 and "J3 pemeriksa A8" in p.stdout
+    (n / "jejak-agen.csv").unlink()
+    p = run("cek_gerbang.py", "--root", proj, "--gerbang", "GP")
+    assert p.returncode == 1 and "J1" in p.stdout
+
+
+def test_proyek_baru_mengaktifkan_gd_gp(tmp_path):
+    run("init_naskah.py", "--root", tmp_path)
+    run("init_naskah.py", "--root", tmp_path, "--bab-baru", 1)
+    cfg = json.loads((tmp_path / "naskah" / "harness" / "gerbang.json").read_text(encoding="utf-8"))
+    assert cfg["periksa_konsep"] and cfg["pemisahan_agen"]
+    p = run("cek_gerbang.py", "--root", tmp_path, "--gerbang", "GD", "GP", "--bab", 1)
+    assert "GD GAGAL" in p.stdout and "GP GAGAL" in p.stdout

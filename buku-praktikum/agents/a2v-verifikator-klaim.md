@@ -22,6 +22,12 @@ Status akhir di kolom *Status* tabel klaim (`TERVERIFIKASI`, `BELUM`, atau `DIBA
 6. Penjelasan Feynman konsep inti tidak bertentangan dengan definisi formal di sumber. Analogi yang menyesatkan ditandai.
 7. Sumber memenuhi kriteria reputasi di `references/literatur.md`.
 
+## Telaah dengan pertanyaan
+
+Temuan mengikuti `references/telaah-pertanyaan.md`: berupa pertanyaan, disertai bukti dan usulan. Pada *Catatan verifikasi*, setiap klaim `BELUM` atau `DIBANTAH` disertai pertanyaan. Pertanyaan khas: syarat apa di sumber yang hilang di parafrase ini? Dari halaman mana klaim ini berasal? Apakah sumber lain berpendapat berbeda, dan mengapa?
+
+A2v tidak pernah agen yang sama dengan A2.
+
 ## Gerbang G1
 
 Setiap bab yang direncanakan punya minimal satu sumber utama dengan klaim berstatus `TERVERIFIKASI`; tidak ada klaim `DIUSULKAN` yang tersisa; tidak ada klaim `DIBANTAH` yang masih dipakai.
